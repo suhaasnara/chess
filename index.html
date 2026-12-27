@@ -328,6 +328,7 @@
   .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--sans); font-size: 1rem; color: var(--ink); background: var(--white); transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(31, 78, 140, 0.12); }
   .form-group textarea { height: 120px; resize: vertical; }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
   .submit-btn { background: var(--navy); color: var(--white); border: none; padding: 14px 36px; font-size: 1rem; font-weight: 600; cursor: pointer; border-radius: var(--radius); transition: background 0.2s; width: 100%; }
   .submit-btn:hover { background: var(--blue); }
@@ -837,10 +838,10 @@
       <h3>My US Chess Rating</h3>
       <p>Every rated tournament I've played since 2009, from the US Chess records. Hover over or tap the line to see each event. <a href="/projects/chess-ratings/">How I built this chart</a>.</p>
       <div class="rc-stats">
-        <div class="rc-stat"><span class="rc-stat-n" id="rc-cur">2228</span><span class="rc-stat-l">Current regular rating</span></div>
-        <div class="rc-stat"><span class="rc-stat-n" id="rc-high">2231</span><span class="rc-stat-l" id="rc-high-l">Career high, Feb 2026</span></div>
+        <div class="rc-stat"><span class="rc-stat-n" id="rc-cur">2227</span><span class="rc-stat-l">Current regular rating</span></div>
+        <div class="rc-stat"><span class="rc-stat-n" id="rc-high">2230</span><span class="rc-stat-l" id="rc-high-l">Career high, Feb 2026</span></div>
         <div class="rc-stat"><span class="rc-stat-n">Oct 2025</span><span class="rc-stat-l">Became a National Master</span></div>
-        <div class="rc-stat"><span class="rc-stat-n" id="rc-events">174</span><span class="rc-stat-l">Rated tournaments</span></div>
+        <div class="rc-stat"><span class="rc-stat-n" id="rc-events">176</span><span class="rc-stat-l">Rated tournaments</span></div>
       </div>
       <div class="rating-chart" id="rating-chart" data-src="data/uscf-history.json">
         <div class="rc-chips" role="group" aria-label="Rating types shown">
@@ -854,7 +855,7 @@
       <h4 class="minor-h">Key moments</h4>
       <ol class="rc-moments" id="rating-moments"></ol>
       <details class="rc-table">
-        <summary>See all <span id="rating-table-count">177</span> rated results</summary>
+        <summary>See all <span id="rating-table-count">179</span> rated results</summary>
         <div class="rc-table-scroll">
           <table>
             <thead><tr><th>Date</th><th>Event</th><th>State</th><th>Regular</th><th>Quick</th><th>Blitz</th></tr></thead>
@@ -862,7 +863,7 @@
           </table>
         </div>
       </details>
-      <p class="rc-source">Source: <a href="https://ratings.uschess.org/player/14290675" target="_blank" rel="noopener">US Chess ratings, member 14290675</a>. Includes results through <span id="rc-asof">May 9, 2026</span> and updates automatically.</p>
+      <p class="rc-source">Source: <a href="https://ratings.uschess.org/player/14290675" target="_blank" rel="noopener">US Chess ratings, member 14290675</a>. Includes results through <span id="rc-asof">Oct 27, 2026</span> and updates automatically.</p>
     </div>
 
     <div class="subsection" id="sub-journey-early">
@@ -953,7 +954,7 @@
           <p>A draw, then three straight wins (two of them near-perfect games against 2000+ players), then a final-round draw with GM Maxim Dlugy as Black.</p>
           <figure class="pos">
             <img src="images/positions/dlugy.svg" width="480" height="480" loading="lazy" alt="Chess diagram from Black's side: Dlugy vs. Narayanan after 21...e5. White: Kc1, Qd2, Rd1, Rh1, Be2, Ne1, Nh5, pawns a2, b2, c3, d4, f2, g4, h3. Black: Kc8, Qd6, Rd8, Rf8, Bd7, Nc6, Ne7, pawns a7, b7, d5, e5, f6, g5, h6.">
-            <figcaption><strong>Dlugy vs. me, round 5.</strong> After 21...e5, the strongest my position got all game (engine: -0.6). I offered a draw here. <a href="https://lichess.org/study/oAqAo3ZN/r3iOWa6i" target="_blank" rel="noopener">Replay the game</a></figcaption>
+            <figcaption><strong>Dlugy vs. me, round 5.</strong> After 21...e5, the strongest my position got all game (engine: -0.7). I offered a draw here. <a href="https://lichess.org/study/oAqAo3ZN/r3iOWa6i" target="_blank" rel="noopener">Replay the game</a></figcaption>
           </figure>
         </div>
         <div class="timeline-item">
@@ -1610,15 +1611,16 @@
         <div class="contact-detail"><span></span><div>Have feedback on the guide? I'd love to hear your thoughts, so use this form for that too.</div></div>
       </div>
 
-      <div>
+      <form id="contact-form" action="https://formspree.io/f/xzdwgakv" method="POST">
         <div class="form-row">
-          <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" placeholder="Magnus"></div>
-          <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Carlsen"></div>
+          <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" name="first_name" placeholder="Magnus" autocomplete="given-name" required></div>
+          <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" name="last_name" placeholder="Carlsen" autocomplete="family-name"></div>
         </div>
-        <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="you@example.com"></div>
+        <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required></div>
+        <div class="hp-field" aria-hidden="true"><label for="hp-company">Leave this empty</label><input type="text" id="hp-company" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <div class="form-group">
           <label for="level">Your Chess Level</label>
-          <select id="level">
+          <select id="level" name="level">
             <option value="">Select your level...</option>
             <option>Complete Beginner</option>
             <option>Beginner (under 800)</option>
@@ -1630,7 +1632,7 @@
         </div>
         <div class="form-group">
           <label for="reason">Reason for Reaching Out</label>
-          <select id="reason">
+          <select id="reason" name="reason">
             <option value="">Select...</option>
             <option>Coaching inquiry: Training Games</option>
             <option>Coaching inquiry: Fundamentals</option>
@@ -1640,11 +1642,11 @@
             <option>Other</option>
           </select>
         </div>
-        <div class="form-group"><label for="goals">Tell Me More</label><textarea id="goals" placeholder="What are you hoping to work on? Any upcoming tournaments? Feedback on the site? Say anything!"></textarea></div>
-        <button class="submit-btn" onclick="submitForm()">Send Message ♟</button>
-        <div class="success-msg" id="success">✓ Message sent! I'll be in touch within 48 hours.</div>
-        <div class="error-msg" id="form-error">✗ There was a problem sending your message. Please try again.</div>
-      </div>
+        <div class="form-group"><label for="goals">Tell Me More</label><textarea id="goals" name="message" placeholder="What are you hoping to work on? Any upcoming tournaments? Feedback on the site? Say anything!"></textarea></div>
+        <button class="submit-btn" type="submit">Send Message ♟</button>
+        <div class="success-msg" id="success" role="status">✓ Message sent! I'll be in touch within 48 hours.</div>
+        <div class="error-msg" id="form-error" role="alert">✗ There was a problem sending your message. Please try again, or email me directly.</div>
+      </form>
     </div>
   </div>
   <footer>© 2026 <a href="/">Suhaas Narayanan</a></footer>
@@ -1657,6 +1659,15 @@
   function pushHash(state, title, url) { try { history.pushState(state, title, url); } catch (_) {} }
 
   const VALID_PAGES = ['home', 'journey', 'improvement', 'blog', 'coaching', 'contact'];
+  // Tab title for each page, so history, bookmarks and screen readers can tell them apart
+  const PAGE_TITLES = {
+    home: document.title,
+    journey: 'My Chess Journey · Suhaas Narayanan',
+    improvement: 'Chess Improvement Guide · Suhaas Narayanan',
+    blog: 'Chess Blog · Suhaas Narayanan',
+    coaching: 'Chess Coaching · Suhaas Narayanan',
+    contact: 'Contact · Suhaas Narayanan'
+  };
 
   // Old links from before the Philosophy page was split up (Oct 2026) still land in the right place
   const MOVED = {
@@ -1709,6 +1720,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     const firstSub = document.querySelector('#subnav-' + id + ' button');
     if (firstSub) setActiveSub(id, subOf(firstSub));
+    document.title = PAGE_TITLES[id] || PAGE_TITLES.home;
     if (pushHistory) pushHash({ page: id }, '', '#' + id);
   }
 
@@ -1821,14 +1833,18 @@
   // ── Contact form via Formspree ──
   const FORMSPREE_ID = 'xzdwgakv';
 
-  async function submitForm() {
-    const fname = document.getElementById('fname').value.trim();
-    const email = document.getElementById('email').value.trim();
-    document.getElementById('success').style.display = 'none';
-    document.getElementById('form-error').style.display = 'none';
-    if (!fname || !email) { alert('Please fill in at least your name and email address.'); return; }
+  // A real <form>: the browser checks the required fields and the email format, Enter submits,
+  // and without JavaScript it still posts to Formspree. "_gotcha" is Formspree's spam trap.
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) contactForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const val = id => document.getElementById(id).value.trim();
+    const ok = document.getElementById('success'), bad = document.getElementById('form-error');
+    ok.style.display = 'none';
+    bad.style.display = 'none';
+    if (val('hp-company')) { ok.style.display = 'block'; return; } // a bot filled the hidden field
 
-    const btn = document.querySelector('.submit-btn');
+    const btn = contactForm.querySelector('.submit-btn');
     btn.disabled = true;
     btn.textContent = 'Sending...';
 
@@ -1837,28 +1853,26 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name: fname + ' ' + document.getElementById('lname').value.trim(),
-          email,
-          level: document.getElementById('level').value,
-          reason: document.getElementById('reason').value,
-          message: document.getElementById('goals').value,
+          name: (val('fname') + ' ' + val('lname')).trim(),
+          email: val('email'),
+          level: val('level'),
+          reason: val('reason'),
+          message: val('goals'),
         }),
       });
       if (res.ok) {
-        document.getElementById('success').style.display = 'block';
-        ['fname', 'lname', 'email', 'level', 'reason', 'goals'].forEach(id => {
-          document.getElementById(id).value = '';
-        });
+        ok.style.display = 'block';
+        contactForm.reset();
       } else {
-        document.getElementById('form-error').style.display = 'block';
+        bad.style.display = 'block';
       }
     } catch (_) {
-      document.getElementById('form-error').style.display = 'block';
+      bad.style.display = 'block';
     } finally {
       btn.disabled = false;
       btn.textContent = 'Send Message ♟';
     }
-  }
+  });
 </script>
 <script src="rating-chart.js?v=3" defer></script>
 <script src="visuals.js?v=2" defer></script>
