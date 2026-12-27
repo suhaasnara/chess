@@ -100,12 +100,13 @@
   }
   .nav-logo { font-family: var(--serif); color: var(--navy); font-size: 1.25rem; cursor: pointer; text-decoration: none; }
   .nav-links { display: flex; gap: 2px; align-items: center; }
-  .nav-links button {
+  .nav-links :is(button, a:not(.nav-main)) {
+    text-decoration: none; display: inline-block; line-height: normal;
     background: none; border: none; color: var(--muted);
     font-size: 0.95rem; cursor: pointer; padding: 8px 12px; transition: color 0.2s, box-shadow 0.2s;
   }
-  .nav-links button:hover { color: var(--navy); }
-  .nav-links button.active { color: var(--navy); box-shadow: inset 0 -2px 0 var(--blue); }
+  .nav-links :is(button, a:not(.nav-main)):hover { color: var(--navy); }
+  .nav-links :is(button, a:not(.nav-main)).active { color: var(--navy); box-shadow: inset 0 -2px 0 var(--blue); }
 
   /* Nav dropdown */
   .nav-dropdown { position: relative; }
@@ -122,8 +123,8 @@
     .nav-dropdown:hover .nav-dropdown-menu { display: block; }
     .nav-dropdown:hover .caret { transform: rotate(180deg); }
   }
-  .nav-links .nav-dropdown-menu button { display: block; width: 100%; text-align: left; padding: 9px 12px; color: var(--ink); box-shadow: none; }
-  .nav-links .nav-dropdown-menu button:hover { background: var(--band); color: var(--blue); }
+  .nav-links .nav-dropdown .nav-dropdown-menu a { display: block; width: 100%; text-align: left; padding: 9px 12px; color: var(--ink); box-shadow: none; }
+  .nav-links .nav-dropdown .nav-dropdown-menu a:hover { background: var(--band); color: var(--blue); }
   .nav-dropdown-menu .menu-divider { border: none; border-top: 1px solid var(--line); margin: 4px 0; }
 
   /* ── PAGES ── */
@@ -139,11 +140,13 @@
   .hero h1 em { color: var(--blue-on-navy); }
   .hero p { font-size: 1.15rem; color: rgba(255, 255, 255, 0.78); max-width: 60ch; margin-bottom: var(--s4); }
   .hero-btns { display: flex; gap: var(--s2); flex-wrap: wrap; }
-  .btn-primary, .btn-secondary { font-size: 1rem; font-weight: 600; padding: 13px 28px; border-radius: var(--radius); cursor: pointer; transition: background 0.2s, color 0.2s; }
+  .btn-primary, .btn-secondary { display: inline-block; text-decoration: none; line-height: normal; font-size: 1rem; font-weight: 600; padding: 13px 28px; border-radius: var(--radius); cursor: pointer; transition: background 0.2s, color 0.2s; }
   .btn-primary { background: var(--white); color: var(--navy); border: 1px solid var(--white); }
   .btn-primary:hover { background: var(--callout); }
   .btn-secondary { background: transparent; color: var(--white); border: 1px solid rgba(255, 255, 255, 0.45); }
   .btn-secondary:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.08); }
+  a.btn-primary:hover { color: var(--navy); }
+  a.btn-secondary:hover { color: var(--white); }
   .hero-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid rgba(255, 255, 255, 0.16); }
   .stat { padding-right: var(--s4); margin-right: var(--s4); border-right: 1px solid rgba(255, 255, 255, 0.16); }
   .stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
@@ -212,12 +215,13 @@
   .sub-nav::-webkit-scrollbar { display: none; }
   /* Improvement has the most sections, so its menu starts further left to fit on laptop screens */
   #subnav-improvement { padding-left: max(12px, min(calc(var(--gutter) - 12px), calc((100% - 1070px) / 2))); padding-right: 12px; }
-  .sub-nav button {
+  .sub-nav a {
+    text-decoration: none; display: inline-block; line-height: normal;
     background: none; border: none; color: var(--muted); font-size: 0.9rem; cursor: pointer;
     padding: 14px 12px; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.2s, border-color 0.2s;
   }
-  .sub-nav button:hover { color: var(--navy); }
-  .sub-nav button.active { color: var(--navy); border-bottom-color: var(--blue); }
+  .sub-nav a:hover { color: var(--navy); }
+  .sub-nav a.active { color: var(--navy); border-bottom-color: var(--blue); }
 
   /* ── SECTIONS: full-width bands, alternating white / pale blue ── */
   .section-content > .subsection, .section-content > .contact-grid { padding: var(--s5) var(--gutter); }
@@ -313,9 +317,9 @@
   .pricing-features li:last-child { border-bottom: none; }
   .pricing-features li::before { content: ''; position: absolute; left: 0; top: 17px; width: 6px; height: 6px; background: var(--blue); }
   .pricing-cta { padding: 0 var(--s3) var(--s3); }
-  .pricing-cta button { width: 100%; padding: 12px; background: var(--navy); color: var(--white); border: none; font-size: 1rem; font-weight: 600; cursor: pointer; border-radius: var(--radius); transition: background 0.2s; }
-  .pricing-card.featured .pricing-cta button { background: var(--blue); }
-  .pricing-cta button:hover { background: var(--ink); }
+  .pricing-cta a { display: block; text-align: center; text-decoration: none; line-height: normal; width: 100%; padding: 12px; background: var(--navy); color: var(--white); border: none; font-size: 1rem; font-weight: 600; cursor: pointer; border-radius: var(--radius); transition: background 0.2s; }
+  .pricing-card.featured .pricing-cta a { background: var(--blue); }
+  .pricing-cta a:hover { background: var(--ink); }
 
   /* Contact */
   .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--s5); align-items: start; }
@@ -366,7 +370,7 @@
     :root { --fs-hero: 2.4rem; --fs-page: 2rem; --fs-section: 1.6rem; --fs-sub: 1.2rem; --s5: 48px; --s6: 64px; --gutter: 20px; }
     nav { position: static; height: auto; padding: 12px 16px; flex-direction: column; gap: 6px; }
     .nav-links { flex-wrap: wrap; justify-content: center; }
-    .nav-links button { font-size: 0.85rem; padding: 6px 8px; }
+    .nav-links :is(button, a:not(.nav-main)) { font-size: 0.85rem; padding: 6px 8px; }
     .nav-main { margin-left: 0; padding: 6px 8px; border-left: none; font-size: 0.85rem; }
     .nav-dropdown-menu { left: 50%; transform: translateX(-50%); }
     .sub-nav { top: 0; padding: 0 8px; }
@@ -619,35 +623,35 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <nav>
-  <a class="nav-logo" href="#home" onclick="showPage('home'); return false;">Suhaas Narayanan</a>
+  <a class="nav-logo" href="#home">Suhaas Narayanan</a>
   <div class="nav-links">
-    <button onclick="showPage('home')" class="active" id="nav-home">Home</button>
-    <button onclick="showPage('journey')" id="nav-journey">My Journey</button>
+    <a href="#home" class="active" id="nav-home">Home</a>
+    <a href="#journey" id="nav-journey">My Journey</a>
 
     <!-- ══ DROPDOWN: Improvement ══
-         To add a menu item: copy one of the <button> lines below and
-         change the last word in goToSub(...) to match a subsection id. -->
+         To add a menu item: copy one of the <a> lines below and
+         change the last word of its href to match a subsection id. -->
     <div class="nav-dropdown" id="dd-improvement">
       <button class="nav-dropdown-toggle" id="nav-improvement" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(event)">Improvement<span class="caret">▼</span></button>
       <div class="nav-dropdown-menu" role="menu">
-        <button role="menuitem" onclick="goToSub('improvement','start')">Start Here</button>
-        <button role="menuitem" onclick="goToSub('improvement','profile')">Your Player Profile</button>
-        <button role="menuitem" onclick="goToSub('improvement','areas')">Training Areas</button>
+        <a href="#improvement/start" role="menuitem">Start Here</a>
+        <a href="#improvement/profile" role="menuitem">Your Player Profile</a>
+        <a href="#improvement/areas" role="menuitem">Training Areas</a>
         <hr class="menu-divider">
-        <button role="menuitem" onclick="goToSub('improvement','level')">What to Do at Your Level</button>
-        <button role="menuitem" onclick="goToSub('improvement','review')">Game Review</button>
-        <button role="menuitem" onclick="goToSub('improvement','openings')">Opening Study</button>
-        <button role="menuitem" onclick="goToSub('improvement','prep')">Prep Work</button>
-        <button role="menuitem" onclick="goToSub('improvement','communities')">Communities</button>
+        <a href="#improvement/level" role="menuitem">What to Do at Your Level</a>
+        <a href="#improvement/review" role="menuitem">Game Review</a>
+        <a href="#improvement/openings" role="menuitem">Opening Study</a>
+        <a href="#improvement/prep" role="menuitem">Prep Work</a>
+        <a href="#improvement/communities" role="menuitem">Communities</a>
         <hr class="menu-divider">
-        <button role="menuitem" onclick="goToSub('improvement','resources')">Resources</button>
-        <button role="menuitem" onclick="goToSub('improvement','upcoming')">Coming Soon</button>
+        <a href="#improvement/resources" role="menuitem">Resources</a>
+        <a href="#improvement/upcoming" role="menuitem">Coming Soon</a>
       </div>
     </div>
 
-    <button onclick="showPage('blog')" id="nav-blog">Blog</button>
-    <button onclick="showPage('coaching')" id="nav-coaching">Coaching</button>
-    <button onclick="showPage('contact')" id="nav-contact">Contact</button>
+    <a href="#blog" id="nav-blog">Blog</a>
+    <a href="#coaching" id="nav-coaching">Coaching</a>
+    <a href="#contact" id="nav-contact">Contact</a>
     <a class="nav-main" href="/" title="Back to suhaasnarayanan.com">Main Site</a>
   </div>
 </nav>
@@ -661,8 +665,8 @@
       <h1>Suhaas Narayanan.<br><em>Chess Coach & NM.</em></h1>
       <p>I'm a chess enthusiast, player, tournament director, and coach. This site reflects on what worked and what didn't on my journey to 2200 USCF, in hopes that it can help others on their own chess paths.</p>
       <div class="hero-btns">
-        <button class="btn-primary" onclick="showPage('coaching')">View Coaching Packages</button>
-        <button class="btn-secondary" onclick="showPage('journey')">My Story</button>
+        <a href="#coaching" class="btn-primary">View Coaching Packages</a>
+        <a href="#journey" class="btn-secondary">My Story</a>
       </div>
       <div class="hero-stats">
         <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Years of Chess</div></div>
@@ -778,7 +782,7 @@
       </div>
     </a>
   </div>
-<a class="game-link" href="#blog" onclick="showPage('blog'); return false;">See all posts</a>
+<a class="game-link" href="#blog">See all posts</a>
   </div>
 
   <div class="subsection home-faq" id="sub-home-faq">
@@ -822,13 +826,13 @@
   </div>
 
   <div class="sub-nav" id="subnav-journey">
-    <button class="active" onclick="scrollToSub('journey','rating',event)">Rating History</button>
-    <button onclick="scrollToSub('journey','early',event)">Early Years</button>
-    <button onclick="scrollToSub('journey','serious',event)">The Comeback</button>
-    <button onclick="scrollToSub('journey','push',event)">The Final Push</button>
-    <button onclick="scrollToSub('journey','highlights',event)">Highlights</button>
-    <button onclick="scrollToSub('journey','training',event)">What I'd Change</button>
-    <button onclick="scrollToSub('journey','games',event)">My 60 Games</button>
+    <a href="#journey/rating" class="active">Rating History</a>
+    <a href="#journey/early">Early Years</a>
+    <a href="#journey/serious">The Comeback</a>
+    <a href="#journey/push">The Final Push</a>
+    <a href="#journey/highlights">Highlights</a>
+    <a href="#journey/training">What I'd Change</a>
+    <a href="#journey/games">My 60 Games</a>
   </div>
 
   <div class="section-content">
@@ -910,7 +914,7 @@
       <div class="info-box">
         <strong>So why didn't my rating climb faster?</strong>
         <ul class="check-list">
-          <li><strong>Few strong events.</strong> My state didn't have as many strong or regular tournaments, and lacking K40 (a higher <a href="https://handbook.fide.com/chapter/B022024" target="_blank" rel="noopener">K-factor</a> that lets young players' ratings rise and fall faster) hurt.</li>
+          <li><strong>Few strong events.</strong> My state didn't have as many strong or regular tournaments.</li>
           <li><strong>Playing down.</strong> Winning against lower-rated players didn't gain a lot of points.</li>
           <li><strong>Avoiding tactics.</strong> I dodged tactics training until the Woodpecker Method showed me it could be fun.</li>
           <li><strong>Life.</strong> School and other priorities came first for me.</li>
@@ -1000,7 +1004,7 @@
     <div class="subsection" id="sub-journey-training">
       <div class="subsection-label">Chapter 4</div>
       <h3>What I'd Do Differently, Warts and All</h3>
-      <p>This isn't a recommendation. For that, see the <a href="#improvement/level" onclick="goToSub('improvement','level'); return false;">Improvement guide</a>. This is an honest look at the path I actually took. My biggest regret is that I went too far in one direction, burned out, and then came up short in my weakest areas: endgames and tactics.</p>
+      <p>This isn't a recommendation. For that, see the <a href="#improvement/level">Improvement guide</a>. This is an honest look at the path I actually took. My biggest regret is that I went too far in one direction, burned out, and then came up short in my weakest areas: endgames and tactics.</p>
       <div class="balance">
         <div class="bal-legend"><span><i class="bal-sw bal-time"></i>Time and energy I put in</span><span><i class="bal-sw bal-pay"></i>What it gave back</span><span class="bal-note">Rough, after-the-fact estimates</span></div>
         <div class="bal-row">
@@ -1041,7 +1045,7 @@
             <div class="bal-track"><div class="bal-bar bal-time w5"></div></div>
             <div class="bal-track"><div class="bal-bar bal-pay w10"></div></div>
           </div>
-          <p>The thing that helped most in the final push. Play serious games and actually review them. <a href="#improvement/review" onclick="goToSub('improvement','review'); return false;">Here's how I do it.</a></p>
+          <p>The thing that helped most in the final push. Play serious games and actually review them. <a href="#improvement/review">Here's how I do it.</a></p>
         </div>
       </div>
     </div>
@@ -1072,16 +1076,16 @@
   </div>
 
   <div class="sub-nav" id="subnav-improvement">
-    <button class="active" data-sub="start" onclick="scrollToSub('improvement','start',event)">Start Here</button>
-    <button data-sub="profile" onclick="scrollToSub('improvement','profile',event)">Your Profile</button>
-    <button data-sub="areas" onclick="scrollToSub('improvement','areas',event)">Training Areas</button>
-    <button data-sub="level" onclick="scrollToSub('improvement','level',event)">Your Level</button>
-    <button data-sub="review" onclick="scrollToSub('improvement','review',event)">Game Review</button>
-    <button data-sub="openings" onclick="scrollToSub('improvement','openings',event)">Openings</button>
-    <button data-sub="prep" onclick="scrollToSub('improvement','prep',event)">Prep Work</button>
-    <button data-sub="communities" onclick="scrollToSub('improvement','communities',event)">Communities</button>
-    <button data-sub="resources" onclick="scrollToSub('improvement','resources',event)">Resources</button>
-    <button data-sub="upcoming" onclick="scrollToSub('improvement','upcoming',event)">Coming Soon</button>
+    <a href="#improvement/start" class="active" data-sub="start">Start Here</a>
+    <a href="#improvement/profile" data-sub="profile">Your Profile</a>
+    <a href="#improvement/areas" data-sub="areas">Training Areas</a>
+    <a href="#improvement/level" data-sub="level">Your Level</a>
+    <a href="#improvement/review" data-sub="review">Game Review</a>
+    <a href="#improvement/openings" data-sub="openings">Openings</a>
+    <a href="#improvement/prep" data-sub="prep">Prep Work</a>
+    <a href="#improvement/communities" data-sub="communities">Communities</a>
+    <a href="#improvement/resources" data-sub="resources">Resources</a>
+    <a href="#improvement/upcoming" data-sub="upcoming">Coming Soon</a>
   </div>
 
   <div class="section-content">
@@ -1095,7 +1099,7 @@
       </div>
       <h4 class="sub-h">Who should you trust?</h4>
       <p>There is no chess god and no scripture. Improvement advice works more like academia: people test ideas and share what they found. Try what's commonly recommended, keep what works for you, and drop what doesn't. That includes everything on this site.</p>
-      <p>It's also worth spending ten minutes on your <a href="#improvement/profile" onclick="scrollToSub('improvement','profile'); return false;">Chess Player Profile</a> (just below) before you pick a plan.</p>
+      <p>It's also worth spending ten minutes on your <a href="#improvement/profile">Chess Player Profile</a> (just below) before you pick a plan.</p>
     </div>
 
     <div class="subsection" id="sub-improvement-profile">
@@ -1174,7 +1178,7 @@
         </div>
         <div class="principle-card">
           <h4>Resources</h4>
-          <p>Knowing how to use an engine, opening files, books, videos, and homework. See <a href="#improvement/resources" onclick="goToSub('improvement','resources'); return false;">Resources</a>.</p>
+          <p>Knowing how to use an engine, opening files, books, videos, and homework. See <a href="#improvement/resources">Resources</a>.</p>
         </div>
       </div>
     </div>
@@ -1198,7 +1202,7 @@
     <div class="subsection" id="sub-improvement-review">
       <div class="subsection-label">My Favorite Training Method</div>
       <h3>How I Review Games</h3>
-      <p>After any longer game (10+ minutes), add it to a <a href="https://lichess.org/study" target="_blank" rel="noopener">Lichess study</a>. I keep all my training games together in one study so I can see my progress and spot patterns over time. I also add each game to my opening file for that line (more on that under <a href="#improvement/openings" onclick="goToSub('improvement','openings'); return false;">Openings</a>).</p>
+      <p>After any longer game (10+ minutes), add it to a <a href="https://lichess.org/study" target="_blank" rel="noopener">Lichess study</a>. I keep all my training games together in one study so I can see my progress and spot patterns over time. I also add each game to my opening file for that line (more on that under <a href="#improvement/openings">Openings</a>).</p>
       <p>To track results over time, I use a <a href="https://docs.google.com/spreadsheets/d/1BPghNkw5zuv0cW8Yi_REqEJH5LXP_z4WmbX5KVlIFSI/edit?usp=sharing" target="_blank" rel="noopener">self-analysis spreadsheet</a> for openings and for tournament and training games. Feel free to make a copy.</p>
       <ol class="flow">
         <li class="flow-step">
@@ -1366,7 +1370,7 @@
         <li><strong>Decision-Making Frameworks</strong> <span class="coming-soon">COMING SOON</span></li>
         <li><strong>The Adult Improver Experience</strong> <span class="coming-soon">COMING SOON</span></li>
       </ul>
-      <p>Want help with any of these now? <a href="#coaching" onclick="showPage('coaching'); return false;">Book a lesson</a>.</p>
+      <p>Want help with any of these now? <a href="#coaching">Book a lesson</a>.</p>
     </div>
 
   </div>
@@ -1431,11 +1435,11 @@
   </div>
 
   <div class="sub-nav" id="subnav-coaching">
-    <button class="active" onclick="scrollToSub('coaching','packages',event)">Packages</button>
-    <button onclick="scrollToSub('coaching','approach',event)">My Approach</button>
-    <button onclick="scrollToSub('coaching','principles',event)">Principles</button>
-    <button onclick="scrollToSub('coaching','experience',event)">Experience</button>
-    <button onclick="scrollToSub('coaching','testimonials',event)">Testimonials</button>
+    <a href="#coaching/packages" class="active">Packages</a>
+    <a href="#coaching/approach">My Approach</a>
+    <a href="#coaching/principles">Principles</a>
+    <a href="#coaching/experience">Experience</a>
+    <a href="#coaching/testimonials">Testimonials</a>
   </div>
 
   <div class="section-content">
@@ -1457,7 +1461,7 @@
             <li>Post-session game notes and diagnosis</li>
             <li>Homework and study plans</li>
           </ul>
-          <div class="pricing-cta"><button onclick="showPage('contact')">Book a Session</button></div>
+          <div class="pricing-cta"><a href="#contact">Book a Session</a></div>
         </div>
         <div class="pricing-card featured">
           <div class="pricing-header">
@@ -1473,7 +1477,7 @@
             <li>Endgame mastery</li>
             <li>Personalized study plans</li>
           </ul>
-          <div class="pricing-cta"><button onclick="showPage('contact')">Book a Session</button></div>
+          <div class="pricing-cta"><a href="#contact">Book a Session</a></div>
         </div>
         <div class="pricing-card">
           <div class="pricing-header">
@@ -1489,7 +1493,7 @@
             <li>Time management & psychology</li>
             <li>Ongoing support between events</li>
           </ul>
-          <div class="pricing-cta"><button onclick="showPage('contact')">Book a Session</button></div>
+          <div class="pricing-cta"><a href="#contact">Book a Session</a></div>
         </div>
       </div>
       <div class="info-box">
@@ -1567,7 +1571,7 @@
       <p>I've worked with <a href="https://chessmatesfc.com/coach/suhaas-narayanan/" target="_blank" rel="noopener">Chessmates</a> since I was in middle school through volunteering at tournaments to teaching at summer camps and elementary school chess clubs. On a gap year in college, I resumed teaching after-school chess clubs and private lessons. After taking some time to engage with chess, I've become obsessed again. I believe chess is a fun and incredibly deep game for people from all walks of life, and it's played an important role in my own life.</p>
       <h4 class="sub-h">Why I like teaching chess</h4>
       <p>I'm indebted to the parts of my childhood spent in all the chess tournaments, summer camps, and lessons. Mentoring is very uplifting for both me and my students, and I'm grateful for the opportunity to join and give back to this community. It's fun to instill a passion for the game and help everyone progress.</p>
-      <p>See my <a href="#journey/highlights" onclick="goToSub('journey','highlights'); return false;">tournament highlights</a>.</p>
+      <p>See my <a href="#journey/highlights">tournament highlights</a>.</p>
     </div>
 
     <div class="subsection" id="sub-coaching-testimonials">
@@ -1691,13 +1695,12 @@
   // Which subsection a section-menu button points to
   function subOf(btn) {
     if (btn.dataset.sub) return btn.dataset.sub;
-    const m = (btn.getAttribute('onclick') || '').match(/'[^']+','([^']+)'/);
-    return m ? m[1] : null;
+    return (btn.getAttribute('href') || '').slice(1).split('/')[1] || null;
   }
 
   // Highlight the section-menu button for a subsection
   function setActiveSub(page, sub) {
-    document.querySelectorAll('#subnav-' + page + ' button').forEach(b => {
+    document.querySelectorAll('#subnav-' + page + ' a').forEach(b => {
       b.classList.toggle('active', subOf(b) === sub);
     });
   }
@@ -1714,11 +1717,13 @@
     if (!VALID_PAGES.includes(id)) return;
     closeDropdowns();
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.nav-links button, .nav-links a').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
     document.getElementById('page-' + id).classList.add('active');
-    document.getElementById('nav-' + id).classList.add('active');
+    const navEl = document.getElementById('nav-' + id);
+    navEl.classList.add('active');
+    if (navEl.tagName === 'A') navEl.setAttribute('aria-current', 'page');
     window.scrollTo({ top: 0, behavior: 'instant' });
-    const firstSub = document.querySelector('#subnav-' + id + ' button');
+    const firstSub = document.querySelector('#subnav-' + id + ' a');
     if (firstSub) setActiveSub(id, subOf(firstSub));
     document.title = PAGE_TITLES[id] || PAGE_TITLES.home;
     if (pushHistory) pushHash({ page: id }, '', '#' + id);
@@ -1771,6 +1776,19 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeDropdowns();
+  });
+
+  // Every in-site link is a real link (href="#page" or "#page/section"), so it can be opened in a
+  // new tab, copied or bookmarked. A plain click is handled here without reloading the page.
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const [page, sub] = resolveHash(a.getAttribute('href').slice(1));
+    if (!VALID_PAGES.includes(page)) return; // e.g. the skip link
+    e.preventDefault();
+    if (!sub) showPage(page);
+    else if (document.getElementById('page-' + page).classList.contains('active')) scrollToSub(page, sub);
+    else goToSub(page, sub);
   });
 
   // Handle browser back/forward
